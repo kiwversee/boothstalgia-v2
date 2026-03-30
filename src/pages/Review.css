@@ -1,0 +1,124 @@
+.lightbox-table {
+  width: 100%;
+  max-width: 1100px;
+  background-color: var(--bg-secondary);
+  border: 4px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2rem;
+  box-shadow: 
+    inset 0 0 100px rgba(255,179,0,0.05), /* Subtle warm lightbox glow */
+    0 20px 50px rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  position: relative;
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.film-strip-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: nowrap;
+}
+
+.film-frame {
+  position: relative;
+  background-color: #050505;
+  padding: 1rem;
+  padding-bottom: 3.5rem; /* Space for physical button */
+  border: 2px solid #222;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--transition-normal);
+  width: 280px;
+}
+
+/* Simulate the little perforations on film borders or masking tape */
+.film-tape {
+  position: absolute;
+  top: -15px;
+  width: 80px;
+  height: 30px;
+  background-color: rgba(30,30,30, 0.9);
+  border: 1px solid #111;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  transform: rotate(-3deg);
+  z-index: 10;
+}
+
+.film-frame:nth-child(even) .film-tape {
+  transform: rotate(4deg);
+  right: 20px;
+  left: auto;
+}
+
+.film-frame:hover {
+  transform: scale(1.05) translateY(-5px);
+  z-index: 5;
+}
+
+.film-preview {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border: 1px solid #333;
+  filter: grayscale(10%) contrast(110%);
+}
+
+.empty-frame {
+  border-style: dashed;
+  border-color: var(--border-color);
+  background-color: transparent;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+  height: auto;
+  min-height: 200px;
+  box-shadow: none;
+}
+
+.empty-frame:hover {
+  background-color: rgba(255,255,255,0.05);
+  transform: none;
+}
+
+.lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--border-color);
+  padding-top: 2rem;
+}
+
+@media (max-width: 1000px) {
+  .lightbox-table {
+    padding: 1.5rem 1rem;
+    gap: 2rem;
+  }
+  .film-strip-grid {
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .film-frame {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .film-strip-grid {
+    flex-direction: column;
+  }
+}

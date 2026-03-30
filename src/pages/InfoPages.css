@@ -1,0 +1,218 @@
+/* d:\Personal\PROJECT CODING\photobooth\src\pages\InfoPages.css */
+.info-wrapper {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.info-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.info-header h1 {
+  font-family: var(--font-logo);
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.info-header p {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Manual Steps */
+.step-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--bg-tertiary);
+  border-radius: 6px;
+  border-left: 4px solid var(--accent-red);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+}
+
+.step-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.8);
+  border-left-color: var(--accent-amber);
+}
+
+.step-icon-wrapper {
+  background: var(--bg-primary);
+  padding: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent-amber);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.step-number {
+  color: var(--accent-red);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.step-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Credits Styling */
+.credits-terminal {
+  font-family: var(--font-body);
+  background: #050505;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  min-height: 480px;
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0,0,0,1), 0 10px 30px rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+
+.credits-terminal::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+
+/* Scanning line effect */
+.credits-terminal::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.terminal-line {
+  margin-bottom: 0.8rem;
+  color: #00ff41; /* distinct green terminal color */
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.4);
+  opacity: 0;
+  animation: typingLine 0.1s forwards;
+}
+
+.terminal-line.red {
+  color: var(--accent-red);
+  text-shadow: 0 0 5px var(--accent-red-glow);
+}
+
+.terminal-line.amber {
+  color: var(--accent-amber);
+  text-shadow: 0 0 5px var(--accent-amber-glow);
+}
+
+@keyframes typingLine {
+  to { opacity: 1; }
+}
+
+.developer-name {
+  font-family: var(--font-logo);
+  font-size: 3rem;
+  text-align: center;
+  margin: 3rem 0;
+  animation: pulse-glow 2s infinite alternate;
+  letter-spacing: 2px;
+}
+
+@keyframes pulse-glow {
+  0% { text-shadow: 0 0 10px rgba(255,179,0,0.2), 0 0 20px rgba(255,179,0,0.1); }
+  100% { text-shadow: 0 0 15px rgba(255,179,0,0.6), 0 0 30px rgba(255,179,0,0.4), 0 0 50px rgba(255,0,0,0.3); }
+}
+
+.sys-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 2rem;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.spec-key {
+  color: var(--text-secondary);
+}
+
+/* Nav Actions */
+.nav-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .info-header h1 { font-size: 2.2rem; }
+  .step-item { flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1rem; }
+  .step-icon-wrapper { margin-bottom: -0.5rem; }
+  .sys-specs { grid-template-columns: 1fr; }
+  .developer-name { font-size: 2rem; margin: 2rem 0; }
+  .credits-terminal { padding: 1.5rem 1rem; min-height: 400px; }
+  .info-wrapper { padding: 1rem; }
+}

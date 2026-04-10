@@ -5,6 +5,7 @@ import Review from './pages/Review';
 import Finish from './pages/Finish';
 import Manual from './pages/Manual';
 import Credits from './pages/Credits';
+import Share from './pages/Share';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/finish" element={<Finish />} />
         <Route path="/manual" element={<Manual />} />
         <Route path="/credits" element={<Credits />} />
+        <Route path="/share" element={<Share />} />
       </Routes>
     </BrowserRouter>
   );

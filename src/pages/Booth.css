@@ -1,104 +1,110 @@
-.viewfinder-wrapper {
+.camera-glass-frame {
   position: relative;
   width: 100%;
-  max-width: 900px;
-  background-color: #000;
-  border: 12px solid var(--border-color); /* Casing tebal */
-  border-radius: 8px;
+  max-width: 960px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
   overflow: hidden;
-  box-shadow: 
-    0 20px 50px rgba(0,0,0,0.8),
-    inset 0 0 20px rgba(0,0,0,1);
-  aspect-ratio: 4/3; /* Mengatur tinggi secara otomatis berdasarkan rasio */
-  min-height: 400px; /* Fallback */
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  aspect-ratio: 4/3;
   display: flex;
   flex-direction: column;
 }
 
-@media (max-width: 900px) {
-  .viewfinder-wrapper {
-    border-width: 4px;
-    height: auto; /* Biarkan tinggi menyesuaikan aspect ratio */
-    aspect-ratio: 4/3; /* Kembalikan ke proporsi landscape: tidak ada crop samping */
-    width: 100%;
-    margin: 0;
-    border-radius: 8px;
-    min-height: auto;
-  }
-
-  .viewfinder-hud {
-    padding: 0.8rem;
-  }
-
-  .hud-text {
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-  }
-
-  .crosshair {
-    width: 60px;
-    height: 60px;
-  }
-
-  .shutter-deck {
-    height: 70px;
-    padding-bottom: 10px;
-    background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
-  }
-
-  .shutter-button-physical {
-    width: 50px;
-    height: 50px;
-    border-width: 2px;
-  }
-
-  .shutter-button-core {
-    width: 34px;
-    height: 34px;
-  }
-}
-
-.viewfinder-wrapper .camera-container {
+.video-stream-container {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
-.viewfinder-wrapper .camera-video {
+/* Because the camera viewer component injects its own container, we style the internal video heavily */
+.video-stream-container .camera-container {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #000;
+}
+
+.video-stream-container video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Selalu penuhi layar, crop jika perlu */
-  filter: grayscale(20%) contrast(110%); /* Beri sedikit gaya film mentah */
-  transform: scaleX(-1); /* Membalikkan gambar agar normal tidak mirror */
+  object-fit: cover !important;
+  filter: contrast(110%) saturate(115%);
+  transform: scaleX(-1);
 }
 
 /* Head Up Display (HUD) */
-.viewfinder-hud {
+.hud-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 5;
-  pointer-events: none; /* Biarkan tap nembus ke tombol di bawahnya (shutter deck menutupi sebagian) */
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.5rem;
+  padding: 2.5rem;
 }
 
-.hud-top, .hud-bottom {
+.hud-header, .hud-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.hud-text {
-  font-family: var(--font-logo);
-  font-size: 1rem;
-  letter-spacing: 2px;
-  font-weight: 700;
-  text-shadow: 1px 1px 0 #000, 0 0 5px #000;
-  pointer-events: auto; /* Bisa klik / abort */
+.hud-glass-badge {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
+.hud-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.hud-pill {
+  font-family: var(--font-logo);
+  letter-spacing: 2px;
+}
+
+.glowing-red {
+  color: #fca5a5;
+  text-shadow: 0 0 10px rgba(252, 165, 165, 0.8);
+  border-color: rgba(252, 165, 165, 0.3);
+  gap: 0.5rem;
+}
+.glowing-red .dot {
+  width: 8px; height: 8px;
+  background-color: #fca5a5;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fca5a5;
+}
+
+.border-amber {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Center Crosshair */
 .hud-center {
   flex: 1;
   display: flex;
@@ -107,82 +113,92 @@
   position: relative;
 }
 
-/* Crosshair Reticle */
-.crosshair {
-  width: 100px;
-  height: 100px;
-  border: 2px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  position: relative;
-}
-.crosshair::before, .crosshair::after {
-  content: "";
+.crosshair-reticle {
   position: absolute;
-  background-color: rgba(255,179,0,0.5); /* Amber crosshair */
-}
-.crosshair::before {
-  top: 50%; left: -20px; right: -20px; height: 1px;
-}
-.crosshair::after {
-  left: 50%; top: -20px; bottom: -20px; width: 1px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+  pointer-events: none;
 }
 
-.countdown-massive {
+.huge-countdown {
   position: absolute;
-  font-size: clamp(8rem, 20vw, 15rem);
+  font-size: clamp(6rem, 15vw, 12rem);
   font-family: var(--font-logo);
   line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 80px rgba(251, 191, 36, 0.5);
+  z-index: 20;
 }
 
-/* Physical Shutter Deck */
-.shutter-deck {
+.animate-pulse-fast {
+  animation: pulse-fast 1s infinite;
+}
+@keyframes pulse-fast {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Ultra Premium Shutter */
+.shutter-control-panel {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  height: 120px;
-  background: linear-gradient(to top, rgba(10,10,10,0.95), transparent);
+  height: 160px;
   z-index: 10;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  padding-bottom: 20px;
-  pointer-events: auto;
-}
-
-.shutter-button-physical {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: #333;
-  border: 4px solid #1a1a1a;
-  box-shadow: 
-    inset 0 2px 5px rgba(255,255,255,0.3),
-    0 8px 15px rgba(0,0,0,0.8);
-  display: flex;
-  justify-content: center;
   align-items: center;
-  cursor: pointer;
-  transition: transform 0.1s ease;
-  padding: 0;
+  pointer-events: auto;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
 }
 
-.shutter-button-physical:active {
-  transform: translateY(4px);
-  box-shadow: 
-    inset 0 4px 8px rgba(0,0,0,0.6),
-    0 2px 5px rgba(0,0,0,0.8);
-}
-
-.shutter-button-core {
-  width: 56px;
-  height: 56px;
+.premium-shutter-btn {
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); /* Classic red core */
-  border: 2px solid #5c0000;
-  box-shadow: inset 0 -4px 6px rgba(0,0,0,0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-top: 20px;
 }
 
-.shutter-button-physical:active .shutter-button-core {
-  background: radial-gradient(circle at 30% 30%, #d32f2f, #8e0000);
+.shutter-ring {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.premium-shutter-btn:hover .shutter-ring {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4), inset 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.shutter-core {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  transition: all 0.1s ease;
+  z-index: 1;
+}
+
+.premium-shutter-btn:active .shutter-core {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 /* Hard White Flash */
@@ -200,4 +216,126 @@
 }
 .flash-overlay:not(.flash-active) {
   transition: opacity 0.3s ease-in;
+}
+
+@media (max-width: 1024px) {
+  .camera-glass-frame {
+    aspect-ratio: auto;
+    height: 80vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .camera-glass-frame {
+    height: auto;
+    aspect-ratio: 4/3;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    max-width: 100%;
+  }
+  .hud-overlay {
+    padding: 1rem;
+  }
+  .hud-glass-badge {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.65rem;
+  }
+  .shutter-control-panel {
+    height: 90px;
+  }
+  .premium-shutter-btn {
+    width: 60px; height: 60px;
+  }
+  .shutter-core { width: 44px; height: 44px; }
+  .crosshair-reticle { transform: translate(-50%, -50%) scale(0.6); }
+  .huge-countdown { font-size: 4rem; }
+}
+
+/* Reminder Popup Responsive Styles */
+.reminder-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+  background-color: rgba(0,0,0,0.65); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.reminder-panel {
+  padding: 2.5rem; 
+  max-width: 380px; 
+  width: 100%; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+  animation: scale-up-smooth 0.4s ease-out;
+  max-height: 90vh; 
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.reminder-title {
+  font-size: 1.8rem; 
+  font-family: var(--font-logo); 
+  letter-spacing: 2px; 
+  margin-bottom: 0.5rem;
+}
+
+.reminder-list {
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.2rem; 
+  margin: 0.5rem 0; 
+  text-align: left;
+}
+
+.reminder-item {
+  display: flex; 
+  align-items: center; 
+  gap: 1.2rem; 
+  padding: 0.5rem;
+}
+
+.reminder-icon-box {
+  background: rgba(255,190,0,0.15); 
+  min-width: 48px; 
+  height: 48px; 
+  border-radius: 50%; 
+  box-shadow: 0 0 15px rgba(255,190,0,0.1) inset;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.reminder-icon {
+  width: 22px; height: 22px;
+}
+
+.reminder-text-label {
+  font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 2px; font-weight: 600;
+}
+
+.reminder-text-value {
+  font-size: 1rem; color: rgba(255,255,255,0.95); font-weight: 500;
+}
+
+.reminder-btn {
+  margin-top: 1rem; 
+  padding: 1rem; 
+  font-size: 1.1rem; 
+  letter-spacing: 3px; 
+  width: 100%; 
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .reminder-overlay { padding: 1rem; }
+  .reminder-panel { padding: 1.2rem; gap: 1rem; }
+  .reminder-title { font-size: 1.3rem; margin-bottom: 0.2rem; }
+  .reminder-list { gap: 0.6rem; margin: 0; }
+  .reminder-item { gap: 0.8rem; padding: 0; }
+  .reminder-icon-box { min-width: 36px; height: 36px; }
+  .reminder-icon { width: 16px; height: 16px; }
+  .reminder-text-label { font-size: 0.65rem; letter-spacing: 1px; }
+  .reminder-text-value { font-size: 0.85rem; }
+  .reminder-btn { margin-top: 0.4rem; padding: 0.6rem; font-size: 0.9rem; letter-spacing: 1px; }
 }

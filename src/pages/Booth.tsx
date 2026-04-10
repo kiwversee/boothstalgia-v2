@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { ChevronLeft, Focus, Disc, Aperture, Camera, Clock, User } from 'lucide-react';
 import CameraViewer from '../components/CameraViewer';
 import './Booth.css';
 
@@ -15,9 +16,47 @@ const Booth: React.FC = () => {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [isTakingPhoto, setIsTakingPhoto] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [iso, setIso] = useState<number>(400);
+  const [shutterSpeed, setShutterSpeed] = useState<number>(60);
+  const [showReminder, setShowReminder] = useState(false);
+
+  const handleBrightnessChange = useCallback((brightness: number) => {
+    let newIso = 400;
+    let newShutter = 60;
+
+    if (brightness > 200) {
+      newIso = 100 + Math.floor(Math.random() * 20) * 10; // e.g. 100, 110... 290
+      newShutter = 125;
+    } else if (brightness > 140) {
+      newIso = 200 + Math.floor(Math.random() * 20) * 10;
+      newShutter = 60;
+    } else if (brightness > 90) {
+      newIso = 400 + Math.floor(Math.random() * 40) * 10;
+      newShutter = 60;
+    } else if (brightness > 40) {
+      newIso = 800 + Math.floor(Math.random() * 40) * 10;
+      newShutter = 30;
+    } else {
+      newIso = 1600 + Math.floor(Math.random() * 80) * 10;
+      newShutter = 15;
+    }
+
+    setIso(newIso);
+    setShutterSpeed(newShutter);
+  }, []);
 
   const startSequence = () => {
     if (photos.length >= MAX_PHOTOS && retakeIndex === undefined) return;
+    
+    if (photos.length === 0 && retakeIndex === undefined) {
+      setShowReminder(true);
+    } else {
+      setCountdown(3);
+    }
+  };
+
+  const confirmStart = () => {
+    setShowReminder(false);
     setCountdown(3);
   };
 
@@ -105,56 +144,108 @@ const Booth: React.FC = () => {
 
   return (
     <div className="page-container flex-center" style={{padding: '0'}}>
-      <div className="viewfinder-wrapper animate-fade-in">
+      <div className="camera-glass-frame animate-fade-in">
         
-        {/* HUD Data */}
-        <div className="viewfinder-hud">
-          <div className="hud-top">
-            <span className="hud-text text-amber-glow" onClick={handleBack} style={{cursor: 'pointer'}}>
-              &lt; ABORT
-            </span>
-            <span className="hud-text text-amber-glow">
+        {/* HUD Overlay */}
+        <div className="hud-overlay">
+          <div className="hud-header">
+            <button className="hud-glass-badge hud-btn" onClick={handleBack}>
+              <ChevronLeft size={16} /> BACK
+            </button>
+            <div className="hud-glass-badge hud-pill text-amber-glow">
               {retakeIndex !== undefined 
-                ? `RETAKING [${retakeIndex + 1}]` 
-                : `FILM: ${MAX_PHOTOS - photos.length} LEFT`
+                ? `RETAKING // [0${retakeIndex + 1}]` 
+                : `FILM LEFT // 0${Math.max(0, MAX_PHOTOS - photos.length)}`
               }
-            </span>
-            <span className="hud-text text-red-glow animate-blink" style={{display: 'flex', gap: '8px', alignItems: 'center'}}>
-              <div className="dot" style={{width: 8, height: 8}}></div> REC
-            </span>
+            </div>
+            <div className="hud-glass-badge hud-pill glowing-red">
+              <span className="dot animate-blink"></span> REC
+            </div>
           </div>
 
           <div className="hud-center">
-             <div className="crosshair"></div>
-             {countdown !== null && countdown > 0 && (
-              <div className="countdown-massive text-red-glow animate-blink">
+            <div className="crosshair-reticle">
+              <Focus size={120} strokeWidth={1} color="rgba(255,255,255,0.3)" />
+            </div>
+            {countdown !== null && countdown > 0 && (
+              <div className="huge-countdown animate-pulse-fast">
                 {countdown}
               </div>
             )}
           </div>
 
-          <div className="hud-bottom">
-            <span className="hud-text">ISO 400</span>
-            <span className="hud-text text-amber-glow" style={{fontFamily: 'var(--font-logo)', fontSize: '1.2rem'}}>F/2.8</span>
-            <span className="hud-text">1/60</span>
+          <div className="hud-footer">
+            <div className="hud-glass-badge"><Disc size={14} style={{marginRight: '8px'}}/> ISO {iso}</div>
+            <div className="hud-glass-badge border-amber text-amber-glow" style={{fontFamily: 'var(--font-logo)'}}><Aperture size={14} style={{marginRight: '8px'}}/> F/2.8</div>
+            <div className="hud-glass-badge">1/{shutterSpeed} SEC</div>
           </div>
         </div>
 
-        {/* Video stream */}
-        <CameraViewer 
-          onCapture={handleCapture}
-          isTakingPhoto={isTakingPhoto}
-          onCameraReady={() => setIsCameraReady(true)}
-        />
+        {/* Video feed */}
+        <div className="video-stream-container">
+          <CameraViewer 
+            onCapture={handleCapture}
+            isTakingPhoto={isTakingPhoto}
+            onCameraReady={() => setIsCameraReady(true)}
+            onBrightnessChange={handleBrightnessChange}
+          />
+        </div>
         
-        {/* Hardware Shutter Flash */}
         <div className={`flash-overlay ${flash ? 'flash-active' : ''}`}></div>
 
-        {/* Massive Physical Shutter */}
-        <div className="shutter-deck">
-          {isCameraReady && countdown === null && (photos.length < MAX_PHOTOS || retakeIndex !== undefined) && (
-            <button className="shutter-button-physical" onClick={startSequence}>
-              <div className="shutter-button-core"></div>
+        {/* Reminder Popup */}
+        {showReminder && (
+          <div className="flex-center animate-fade-in reminder-overlay">
+            <div className="glass-panel reminder-panel">
+              <div className="text-amber-glow text-center reminder-title">
+                GET READY
+              </div>
+              
+              <div className="reminder-list">
+                <div className="reminder-item">
+                  <div className="reminder-icon-box">
+                    <Camera className="text-amber-glow reminder-icon" />
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
+                    <span className="reminder-text-label">SEQUENCE</span>
+                    <span className="reminder-text-value">3 Auto-Capture Photos</span>
+                  </div>
+                </div>
+
+                <div className="reminder-item">
+                  <div className="reminder-icon-box">
+                    <Clock className="text-amber-glow reminder-icon" />
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
+                    <span className="reminder-text-label">INTERVAL</span>
+                    <span className="reminder-text-value">3 Seconds Timer</span>
+                  </div>
+                </div>
+
+                <div className="reminder-item">
+                  <div className="reminder-icon-box">
+                    <User className="text-amber-glow reminder-icon" />
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
+                    <span className="reminder-text-label">REMINDER</span>
+                    <span className="reminder-text-value">Stay in the frame</span>
+                  </div>
+                </div>
+              </div>
+
+              <button className="btn-3d btn-primary reminder-btn" onClick={confirmStart}>
+                START SESSION
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Shutter Deck */}
+        <div className="shutter-control-panel">
+          {isCameraReady && countdown === null && !showReminder && (photos.length < MAX_PHOTOS || retakeIndex !== undefined) && (
+            <button className="premium-shutter-btn" onClick={startSequence}>
+              <div className="shutter-ring"></div>
+              <div className="shutter-core"></div>
             </button>
           )}
         </div>

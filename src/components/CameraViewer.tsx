@@ -4,9 +4,10 @@ interface CameraViewerProps {
   onCapture: (imageDataUrl: string) => void;
   isTakingPhoto: boolean;
   onCameraReady: () => void;
+  onBrightnessChange?: (brightness: number) => void;
 }
 
-const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, onCameraReady }) => {
+const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, onCameraReady, onBrightnessChange }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -77,6 +78,56 @@ const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, o
       }
     }
   }, [isTakingPhoto, onCapture]);
+
+  useEffect(() => {
+    if (!onBrightnessChange || error) return;
+    
+    // Create a tiny canvas for fast pixel sampling
+    const sampleCanvas = document.createElement('canvas');
+    sampleCanvas.width = 16;
+    sampleCanvas.height = 16;
+    const ctx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+    
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let lastSampleTime = 0;
+
+    const sampleVideo = (timestamp: number) => {
+      // Sample approximately 4 times a second
+      if (timestamp - lastSampleTime > 250) {
+        if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+          try {
+            ctx.drawImage(videoRef.current, 0, 0, 16, 16);
+            const imageData = ctx.getImageData(0, 0, 16, 16);
+            const data = imageData.data;
+            let sum = 0;
+            
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i];
+              const g = data[i+1];
+              const b = data[i+2];
+              // relative luminance
+              sum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            
+            const avgBrightness = sum / (16 * 16);
+            onBrightnessChange(avgBrightness);
+          } catch(e) {
+            // Ignore temporary draw errors
+          }
+        }
+        lastSampleTime = timestamp;
+      }
+      animationFrameId = requestAnimationFrame(sampleVideo);
+    };
+
+    animationFrameId = requestAnimationFrame(sampleVideo);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [onBrightnessChange, error]);
 
   if (error) {
     return (

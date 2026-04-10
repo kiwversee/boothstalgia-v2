@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Users, RefreshCcw, Film, Download, Palette, Smartphone } from 'lucide-react';
+import { Camera, Users, RefreshCcw, Film, Palette, Smartphone } from 'lucide-react';
 import './InfoPages.css';
 
 const Manual: React.FC = () => {

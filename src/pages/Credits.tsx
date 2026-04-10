@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cpu, Monitor, Code, Sparkles, Terminal, Palette, Zap } from 'lucide-react';
+import { Cpu, Monitor, Code, Sparkles, Terminal, Palette } from 'lucide-react';
 import './InfoPages.css';
 
 const Credits: React.FC = () => {

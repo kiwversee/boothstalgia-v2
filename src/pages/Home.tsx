@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Image as ImageIcon, Info, Anchor } from 'lucide-react';
+import { Camera, Info, Anchor } from 'lucide-react';
 import './Home.css';
 
 const Home: React.FC = () => {

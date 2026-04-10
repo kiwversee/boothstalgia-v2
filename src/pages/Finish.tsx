@@ -547,7 +547,7 @@ const Finish: React.FC = () => {
                      <p>GENERATE QR, PLEASE WAIT...</p>
                   </div>
                 ) : qrUrl ? (
-                  <QRCodeSVG value={qrUrl} size={220} bgColor={"#ffffff"} fgColor={"#1e293b"} level={"H"} includeMargin={true} />
+                  <QRCodeSVG value={qrUrl} size={220} bgColor={"#ffffff"} fgColor={"#1e293b"} level={"L"} includeMargin={true} />
                 ) : (
                   <div className="qr-loading"><p>Failed to load.</p></div>
                 )
@@ -560,7 +560,7 @@ const Finish: React.FC = () => {
                      <p>GENERATE QR, PLEASE WAIT...</p>
                   </div>
                 ) : qrGifUrl ? (
-                  <QRCodeSVG value={qrGifUrl} size={220} bgColor={"#ffffff"} fgColor={"#1e293b"} level={"H"} includeMargin={true} />
+                  <QRCodeSVG value={qrGifUrl} size={220} bgColor={"#ffffff"} fgColor={"#1e293b"} level={"L"} includeMargin={true} />
                 ) : (
                   <div className="qr-loading"><p>Failed to load.</p></div>
                 )

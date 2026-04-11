@@ -7,7 +7,7 @@ const Home: React.FC = () => {
   const navigate = useNavigate();
 
   // TOGGLE SYSTEM MAINTENANCE
-  const IS_MAINTENANCE = true;
+  const IS_MAINTENANCE = false;
   // Ganti `false` menjadi `true` jika Anda ingin mengaktifkan mode offline/maintenance
 
   return (

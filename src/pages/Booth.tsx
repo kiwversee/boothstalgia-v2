@@ -147,39 +147,41 @@ const Booth: React.FC = () => {
       <div className="camera-glass-frame animate-fade-in">
         
         {/* HUD Overlay */}
-        <div className="hud-overlay">
-          <div className="hud-header">
-            <button className="hud-glass-badge hud-btn" onClick={handleBack}>
-              <ChevronLeft size={16} /> BACK
-            </button>
-            <div className="hud-glass-badge hud-pill text-amber-glow">
-              {retakeIndex !== undefined 
-                ? `RETAKING // [0${retakeIndex + 1}]` 
-                : `FILM LEFT // 0${Math.max(0, MAX_PHOTOS - photos.length)}`
-              }
-            </div>
-            <div className="hud-glass-badge hud-pill glowing-red">
-              <span className="dot animate-blink"></span> REC
-            </div>
-          </div>
-
-          <div className="hud-center">
-            <div className="crosshair-reticle">
-              <Focus size={120} strokeWidth={1} color="rgba(255,255,255,0.3)" />
-            </div>
-            {countdown !== null && countdown > 0 && (
-              <div className="huge-countdown animate-pulse-fast">
-                {countdown}
+        {isCameraReady && (
+          <div className="hud-overlay">
+            <div className="hud-header">
+              <button className="hud-glass-badge hud-btn" onClick={handleBack}>
+                <ChevronLeft size={16} /> BACK
+              </button>
+              <div className="hud-glass-badge hud-pill text-amber-glow">
+                {retakeIndex !== undefined 
+                  ? `RETAKING // [0${retakeIndex + 1}]` 
+                  : `FILM LEFT // 0${Math.max(0, MAX_PHOTOS - photos.length)}`
+                }
               </div>
-            )}
-          </div>
+              <div className="hud-glass-badge hud-pill glowing-red">
+                <span className="dot animate-blink"></span> REC
+              </div>
+            </div>
 
-          <div className="hud-footer">
-            <div className="hud-glass-badge"><Disc size={14} style={{marginRight: '8px'}}/> ISO {iso}</div>
-            <div className="hud-glass-badge border-amber text-amber-glow" style={{fontFamily: 'var(--font-logo)'}}><Aperture size={14} style={{marginRight: '8px'}}/> F/2.8</div>
-            <div className="hud-glass-badge">1/{shutterSpeed} SEC</div>
+            <div className="hud-center">
+              <div className="crosshair-reticle">
+                <Focus size={120} strokeWidth={1} color="rgba(255,255,255,0.3)" />
+              </div>
+              {countdown !== null && countdown > 0 && (
+                <div className="huge-countdown animate-pulse-fast">
+                  {countdown}
+                </div>
+              )}
+            </div>
+
+            <div className="hud-footer">
+              <div className="hud-glass-badge"><Disc size={14} style={{marginRight: '8px'}}/> ISO {iso}</div>
+              <div className="hud-glass-badge border-amber text-amber-glow" style={{fontFamily: 'var(--font-logo)'}}><Aperture size={14} style={{marginRight: '8px'}}/> F/2.8</div>
+              <div className="hud-glass-badge">1/{shutterSpeed} SEC</div>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Video feed */}
         <div className="video-stream-container">

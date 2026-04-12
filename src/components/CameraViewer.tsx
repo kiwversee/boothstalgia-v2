@@ -16,7 +16,7 @@ const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, o
   const initCamera = async () => {
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setError("Akses kamera diblokir. Pastikan mengakses via HTTPS atau localhost.");
+        setError("Camera access blocked. Please ensure you are using HTTPS or localhost.");
         return;
       }
       
@@ -35,7 +35,7 @@ const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, o
     } catch (err: any) {
       console.error("Camera access denied or unavailable:", err);
       setNeedsTrigger(true);
-      setError("Kamera belum diizinkan atau gagal dimuat. Klik tombol di bawah untuk mencoba lagi.");
+      setError("Camera access denied or failed to load. Please click the button below to try again.");
     }
   };
 
@@ -129,19 +129,6 @@ const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, o
     };
   }, [onBrightnessChange, error]);
 
-  if (error) {
-    return (
-      <div className="camera-error flex-center" style={{ flexDirection: 'column', gap: '1rem', padding: '2rem', textAlign: 'center' }}>
-        <p className="text-amber-glow">{error}</p>
-        {needsTrigger && (
-          <button className="btn-3d btn-primary" onClick={initCamera} style={{ fontSize: '1rem', padding: '0.8rem 1.5rem', zIndex: 10 }}>
-            <span style={{ fontSize: '1.2rem' }}>📸</span> IZINKAN KAMERA
-          </button>
-        )}
-      </div>
-    );
-  }
-
   return (
     <div className="camera-container">
       <video 
@@ -153,6 +140,25 @@ const CameraViewer: React.FC<CameraViewerProps> = ({ onCapture, isTakingPhoto, o
         className="camera-video"
       />
       <canvas ref={canvasRef} style={{ display: 'none' }} />
+      
+      {error && (
+        <div className="flex-center animate-fade-in reminder-overlay" style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)', padding: '1rem' }}>
+          <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.25rem', padding: '2rem', maxWidth: '400px', textAlign: 'center', width: '100%', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)' }}>
+            <div style={{ background: 'rgba(255,186,8,0.1)', padding: '1rem', borderRadius: '50%', marginBottom: '-0.5rem' }}>
+              <span style={{ fontSize: '2.5rem' }}>📸</span>
+            </div>
+            <h3 className="text-amber-glow" style={{ margin: 0, fontSize: '1.25rem', fontFamily: 'var(--font-logo)', letterSpacing: '2px' }}>CAMERA ACCESS</h3>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem', lineHeight: 1.5, margin: 0 }}>
+              {error}
+            </p>
+            {needsTrigger && (
+              <button className="btn-3d btn-primary" onClick={initCamera} style={{ marginTop: '0.5rem', width: '100%', padding: '0.9rem', fontSize: '1rem', fontWeight: 'bold', letterSpacing: '1px' }}>
+                ALLOW CAMERA
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

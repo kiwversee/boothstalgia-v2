@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cpu, Monitor, Code, Sparkles, Terminal, Palette } from 'lucide-react';
+import { Cpu, Code, Sparkles, Terminal, Palette } from 'lucide-react';
 import './InfoPages.css';
 
 const Credits: React.FC = () => {
@@ -11,10 +11,10 @@ const Credits: React.FC = () => {
       <div className="info-wrapper">
         
         <header className="info-header" style={{ borderBottom: 'none', paddingBottom: 0 }}>
-          <h1 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem', background: 'linear-gradient(90deg, #60a5fa, #a78bfa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', textShadow: 'none', textAlign: 'center' }}>
-            <Monitor size={40} color="#a78bfa" /> SYSTEM CREDITS
+          <h1 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '0.75rem', fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', background: 'linear-gradient(90deg, #60a5fa, #a78bfa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', textShadow: 'none', textAlign: 'center' }}>
+            SYSTEM CREDITS
           </h1>
-          <p style={{ color: 'var(--accent-cyan)', letterSpacing: '3px' }}>DEVELOPMENT DETAILS</p>
+          <p style={{ color: 'var(--accent-cyan)', letterSpacing: '4px', marginTop: '0.5rem', fontSize: '0.9rem' }}>DEVELOPMENT DETAILS</p>
         </header>
 
         <main className="credits-glass-panel animate-fade-in">

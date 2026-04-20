@@ -14,6 +14,7 @@ const Booth: React.FC = () => {
   const [photos, setPhotos] = useState<string[]>(location.state?.photos || []);
   const [isCameraReady, setIsCameraReady] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [timerDuration, setTimerDuration] = useState<number>(3);
   const [isTakingPhoto, setIsTakingPhoto] = useState(false);
   const [flash, setFlash] = useState(false);
   const [iso, setIso] = useState<number>(400);
@@ -51,13 +52,13 @@ const Booth: React.FC = () => {
     if (photos.length === 0 && retakeIndex === undefined) {
       setShowReminder(true);
     } else {
-      setCountdown(3);
+      setCountdown(timerDuration);
     }
   };
 
   const confirmStart = () => {
     setShowReminder(false);
-    setCountdown(3);
+    setCountdown(timerDuration);
   };
 
   useEffect(() => {
@@ -126,7 +127,7 @@ const Booth: React.FC = () => {
         if (newPhotos.length >= MAX_PHOTOS) {
           setTimeout(() => navigate('/review', { state: { photos: newPhotos } }), 600);
         } else {
-          setTimeout(() => setCountdown(3), 800);
+          setTimeout(() => setCountdown(timerDuration), 800);
         }
         return newPhotos;
       }
@@ -218,9 +219,19 @@ const Booth: React.FC = () => {
                   <div className="reminder-icon-box">
                     <Clock className="text-amber-glow reminder-icon" />
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', flex: 1 }}>
                     <span className="reminder-text-label">INTERVAL</span>
-                    <span className="reminder-text-value">3 Seconds Timer</span>
+                    <div className="timer-selector" style={{ display: 'flex', gap: '0.5rem' }}>
+                      {[3, 5, 7].map(time => (
+                        <button 
+                          key={time}
+                          className={`timer-glass-btn ${timerDuration === time ? 'active' : ''}`}
+                          onClick={() => setTimerDuration(time)}
+                        >
+                          {time}s
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

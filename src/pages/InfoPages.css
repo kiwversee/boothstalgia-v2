@@ -306,4 +306,9 @@
   .tech-icon svg { width: 20px; height: 20px; }
   .tech-label { font-size: 0.65rem; }
   .tech-value { font-size: 0.9rem; }
+  
+  .nav-actions .btn-3d {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
 }

@@ -428,9 +428,9 @@ const Finish: React.FC = () => {
   return (
     <div className="finish-container flex-center">
       <div className="finish-glass-workspace">
-        <div className="canvas-glass-panel animate-fade-in">
+        <div className={`canvas-glass-panel animate-fade-in ${layout.id === 'vertical' ? 'vertical-panel' : ''}`}>
           {(isGenerating || isGeneratingGif) && (
-            <div className="processing-indicator flex-center" style={{ position: 'absolute', zIndex: 10, background: 'rgba(253, 251, 247, 0.85)', padding: '2rem', borderRadius: 'var(--border-radius-crayon)' }}>
+            <div className="processing-indicator flex-center" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 10, background: 'rgba(253, 251, 247, 0.85)', padding: '2rem', borderRadius: 'var(--border-radius-crayon)' }}>
               <Loader className="animate-spin text-amber-glow" size={48} />
               <p className="text-amber-glow" style={{fontFamily: 'var(--font-logo)', textAlign: 'center', margin: 0}}>
                 {isGeneratingGif ? 'BUILDING GIF...' : 'DEVELOPING FILM...'}
@@ -438,7 +438,7 @@ const Finish: React.FC = () => {
             </div>
           )}
           <div className="print-preview" style={{ opacity: (isGenerating || isGeneratingGif) ? 0 : 1, transition: 'opacity 0.6s ease', minHeight: '300px' }}>
-            {finalImage && <img src={finalImage} alt="Final Print" className="final-print-img" />}
+            {finalImage && <img src={finalImage} alt="Final Print" className={`final-print-img ${layout.id === 'vertical' ? 'vertical-strip' : ''}`} />}
           </div>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
         </div>

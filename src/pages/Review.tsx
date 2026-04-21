@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { RefreshCcw, ArrowRight, ArrowLeft, Plus } from 'lucide-react';
 import './Review.css';
@@ -23,10 +23,14 @@ const Review: React.FC = () => {
     navigate('/finish', { state: { photos } });
   };
   
+  const [showAbortModal, setShowAbortModal] = useState(false);
+
   const handleBack = () => {
-    if (window.confirm("Disrupt the current roll and start over?")) {
-      navigate('/booth');
-    }
+    setShowAbortModal(true);
+  };
+
+  const confirmAbort = () => {
+    navigate('/booth');
   };
 
   const progressPercentage = (photos.length / MAX_PHOTOS) * 100;
@@ -98,6 +102,24 @@ const Review: React.FC = () => {
         </div>
         
       </div>
+
+      {/* Abort Confirmation Modal */}
+      {showAbortModal && (
+        <div className="abort-overlay animate-fade-in flex-center">
+          <div className="abort-panel glass-panel">
+            <h3 className="abort-title text-amber-glow">ABORT ROLL?</h3>
+            <p className="abort-subtitle">Disrupt the current roll and start over?</p>
+            <div className="abort-actions">
+              <button className="review-glass-btn" onClick={() => setShowAbortModal(false)}>
+                CANCEL
+              </button>
+              <button className="review-glass-btn confirm-abort-btn" onClick={confirmAbort}>
+                YES, ABORT
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

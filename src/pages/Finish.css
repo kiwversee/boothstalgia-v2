@@ -76,6 +76,36 @@
   border-radius: 4px;
 }
 
+/* ENHANCE VERTICAL STRIP SIZE */
+.canvas-glass-panel.vertical-panel {
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+.canvas-glass-panel.vertical-panel .print-preview {
+  margin: auto;
+}
+
+.canvas-glass-panel.vertical-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.canvas-glass-panel.vertical-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.canvas-glass-panel.vertical-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+.canvas-glass-panel.vertical-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.final-print-img.vertical-strip {
+  max-height: none;
+  width: 100%;
+  max-width: 380px;
+}
+
 /* Right Control Panel */
 .control-glass-panel {
   display: flex;
@@ -358,6 +388,12 @@
   .final-print-img {
     max-height: 60vh; 
   }
+  .canvas-glass-panel.vertical-panel {
+    max-height: 70vh; 
+  }
+  .final-print-img.vertical-strip {
+    max-width: 320px; 
+  }
   .control-glass-panel {
     padding: 2rem 1.5rem;
     border-radius: 24px;
@@ -390,6 +426,12 @@
   }
   .final-print-img {
     max-height: 45vh; /* Keep it nicely compacted so whole UI is visible */
+  }
+  .canvas-glass-panel.vertical-panel {
+    max-height: 65vh; 
+  }
+  .final-print-img.vertical-strip {
+    max-width: 250px; 
   }
   .qr-glass-card {
     padding: 1.8rem 1.2rem;

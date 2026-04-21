@@ -246,7 +246,7 @@
 }
 
 .warning-panel {
-  background: var(--glass-bg);
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--glass-border);
   padding: 3rem 2.5rem;
   max-width: 450px;

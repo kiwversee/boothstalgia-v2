@@ -27,6 +27,24 @@ const FILTERS = [
   { id: 'vintage-fade', name: 'Vintage Fade', value: 'sepia(0.3) contrast(0.9) brightness(1.1) saturate(0.8)' }
 ];
 
+const createPaperGrain = (opacity = 0.05) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const imgData = ctx.createImageData(256, 256);
+  for (let i = 0; i < imgData.data.length; i += 4) {
+    const v = Math.random() * 255;
+    imgData.data[i] = v;
+    imgData.data[i+1] = v;
+    imgData.data[i+2] = v;
+    imgData.data[i+3] = Math.random() * 255 * opacity;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return canvas;
+};
+
 const Finish: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -66,45 +84,80 @@ const Finish: React.FC = () => {
     const padding = 60;
 
     if (layout.id === 'vertical') {
-      const bottomPadding = 240;
+      const bottomPadding = 340; // More room for real ticket styling
       canvas.width = imgWidth + (padding * 2);
       canvas.height = (imgHeight * 3) + (padding * 4) + bottomPadding;
     } else {
       const columns = 2;
       const rows = 2;
       canvas.width = (imgWidth * columns) + (padding * (columns + 1));
-      canvas.height = (imgHeight * rows) + (padding * (rows + 1));
+      canvas.height = (imgHeight * rows) + (padding * (rows + 1)) + 180; // Extra bottom space
     }
 
+    // 1. BASE COLOR
     ctx.fillStyle = frame.bg;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // BASE BACKGROUND THEMES (Under photos)
+    // 2. UNIQUE BACKGROUND THEMES (More Lifelike)
     if (frame.theme === 'minimal-light' || frame.theme === 'minimal-dark') {
+      const isLight = frame.theme === 'minimal-light';
       const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      if (frame.theme === 'minimal-light') {
-        gradient.addColorStop(0, '#ffffff'); gradient.addColorStop(1, '#f1f5f9');
-      } else {
-        gradient.addColorStop(0, '#0f172a'); gradient.addColorStop(1, '#1e293b');
-      }
+      gradient.addColorStop(0, isLight ? '#ffffff' : '#0f172a'); 
+      gradient.addColorStop(1, isLight ? '#e2e8f0' : '#1e293b');
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // subtle organic blur spots
+      ctx.beginPath();
+      const radial = ctx.createRadialGradient(canvas.width*0.2, canvas.height*0.2, 0, canvas.width*0.2, canvas.height*0.2, 500);
+      radial.addColorStop(0, isLight ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.03)');
+      radial.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
     } else if (frame.theme === 'blush') {
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#fff1f2'); grad.addColorStop(1, '#ffe4e6');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#fff1f2'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // watercolor blobs
+      ctx.filter = 'blur(100px)';
+      ctx.fillStyle = '#ffe4e6'; ctx.beginPath(); ctx.arc(canvas.width, 0, 600, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fecdd3'; ctx.beginPath(); ctx.arc(0, canvas.height, 700, 0, Math.PI*2); ctx.fill();
+      ctx.filter = 'none';
+
     } else if (frame.theme === 'steel') {
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#f8fafc'); grad.addColorStop(0.5, '#e2e8f0'); grad.addColorStop(1, '#cbd5e1');
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      grad.addColorStop(0, '#e2e8f0'); grad.addColorStop(0.5, '#f8fafc'); grad.addColorStop(1, '#e2e8f0');
       ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(0,0,0,0.02)';
+      for (let i = 0; i < canvas.height; i += 4) {
+        ctx.fillRect(0, i, canvas.width, 1);
+      }
+
     } else if (frame.theme === 'cyber') {
       ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      // Subtle grid
-      ctx.strokeStyle = '#262626'; ctx.lineWidth = 1;
-      for (let x = 0; x <= canvas.width; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
-      for (let y = 0; y <= canvas.height; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.15)'; ctx.lineWidth = 2;
+      for (let x = 0; x <= canvas.width; x += 100) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+      for (let y = 0; y <= canvas.height; y += 100) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+      // vignette glow
+      const cyl = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, canvas.height);
+      cyl.addColorStop(0, 'rgba(16, 185, 129, 0.05)'); cyl.addColorStop(1, 'rgba(0,0,0,0.8)');
+      ctx.fillStyle = cyl; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
     } else if (frame.theme === 'silk') {
       ctx.fillStyle = '#fdfbf7'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // subtle vignette for vintage paper
+      const vig = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width/2, canvas.width/2, canvas.height/2, canvas.height);
+      vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(63, 46, 38, 0.1)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // 3. APPLY GLOBAL PAPER GRAIN
+    const grain = createPaperGrain(frame.theme === 'silk' ? 0.08 : 0.04);
+    if(grain) {
+      const pattern = ctx.createPattern(grain, 'repeat');
+      if (pattern) {
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
     }
 
     const loadAndDrawImage = (src: string, index: number) => {
@@ -121,7 +174,22 @@ const Finish: React.FC = () => {
              yPos = padding + (row * (imgHeight + padding));
           }
 
+          // PHOTO DROP SHADOW & DEPTH (Realistic Cut-out feel)
           ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+          ctx.shadowBlur = 30;
+          ctx.shadowOffsetY = 15;
+          ctx.shadowOffsetX = 0;
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(xPos, yPos, imgWidth, imgHeight); 
+          ctx.restore();
+
+          ctx.save();
+          // Clip path exactly to image size to prevent bleed
+          ctx.beginPath();
+          ctx.rect(xPos, yPos, imgWidth, imgHeight);
+          ctx.clip();
+
           if (filter.value !== 'none') {
             ctx.filter = filter.value;
           }
@@ -145,11 +213,19 @@ const Finish: React.FC = () => {
           }
 
           ctx.drawImage(img, sX, sY, sWidth, sHeight, xPos, yPos, dWidth, dHeight);
-          
-          ctx.lineWidth = (frame.theme === 'minimal-dark' || frame.theme === 'cyber') ? 1 : 2;
-          ctx.strokeStyle = (frame.theme === 'minimal-dark' || frame.theme === 'cyber') ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
-          ctx.strokeRect(xPos, yPos, imgWidth, imgHeight);
           ctx.restore();
+
+          // INNER GLOSS/BORDER to make it look like real photo emulsion
+          ctx.save();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(0,0,0,0.15)'; // inner dark rim
+          ctx.strokeRect(xPos, yPos, imgWidth, imgHeight);
+          // inner light rim (highlight)
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+          ctx.strokeRect(xPos + 2, yPos + 2, imgWidth - 4, imgHeight - 4);
+          ctx.restore();
+
           resolve();
         };
         img.src = src;
@@ -161,66 +237,97 @@ const Finish: React.FC = () => {
         await loadAndDrawImage(photos[i], i);
       }
 
-      // OVERLAY DECORATIONS (Over photos, fixed positions along borders)
+      // 4. PREMIUM DECORATIONS
+      ctx.save();
       if (frame.theme === 'minimal-light' || frame.theme === 'minimal-dark') {
-        // Minimalist thin border inside padding
-        ctx.strokeStyle = (frame.theme === 'minimal-light') ? '#e2e8f0' : '#334155';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-      } else if (frame.theme === 'blush') {
-        // Rose gold accents
-        ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = 4;
-        ctx.strokeRect(15, 15, canvas.width - 30, canvas.height - 30);
-      } else if (frame.theme === 'steel') {
-        // Steel brackets
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-        const corner = 60;
-        [[20,20], [canvas.width-20,20], [20,canvas.height-20], [canvas.width-20,canvas.height-20]].forEach(([x,y]) => {
-           ctx.beginPath();
-           ctx.moveTo(x + (x < canvas.width/2 ? corner : -corner), y);
-           ctx.lineTo(x, y);
-           ctx.lineTo(x, y + (y < canvas.height/2 ? corner : -corner));
-           ctx.stroke();
-        });
-      } else if (frame.theme === 'cyber') {
-        // Neon corners
-        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(10, 50); ctx.lineTo(10, 10); ctx.lineTo(50, 10); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(canvas.width - 50, 10); ctx.lineTo(canvas.width - 10, 10); ctx.lineTo(canvas.width - 10, 50); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(10, canvas.height - 50); ctx.lineTo(10, canvas.height - 10); ctx.lineTo(50, canvas.height - 10); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(canvas.width - 50, canvas.height - 10); ctx.lineTo(canvas.width - 10, canvas.height - 10); ctx.lineTo(canvas.width - 10, canvas.height - 50); ctx.stroke();
-      } else if (frame.theme === 'silk') {
-        // Double fine lines
-        ctx.strokeStyle = '#3f2e26'; ctx.lineWidth = 2;
-        ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+        ctx.strokeStyle = (frame.theme === 'minimal-light') ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
-      }
+        ctx.strokeRect(25, 25, canvas.width - 50, canvas.height - 50);
+        
+        // draw corner framing lines
+        ctx.beginPath(); ctx.moveTo(40, 25); ctx.lineTo(40, 40); ctx.lineTo(25, 40); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(canvas.width-40, 25); ctx.lineTo(canvas.width-40, 40); ctx.lineTo(canvas.width-25, 40); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(40, canvas.height-25); ctx.lineTo(40, canvas.height-40); ctx.lineTo(25, canvas.height-40); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(canvas.width-40, canvas.height-25); ctx.lineTo(canvas.width-40, canvas.height-40); ctx.lineTo(canvas.width-25, canvas.height-40); ctx.stroke();
 
+      } else if (frame.theme === 'blush') {
+        ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = 3;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        // rose gold foil corners
+        ctx.fillStyle = '#fda4af';
+        ctx.fillRect(15, 15, 15, 15); ctx.fillRect(canvas.width-30, 15, 15, 15);
+        ctx.fillRect(15, canvas.height-30, 15, 15); ctx.fillRect(canvas.width-30, canvas.height-30, 15, 15);
+
+      } else if (frame.theme === 'steel') {
+        ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 2;
+        ctx.strokeRect(15, 15, canvas.width - 30, canvas.height - 30);
+        // screw rivets
+        ctx.fillStyle = '#64748b';
+        [[30,30], [canvas.width-30,30], [30,canvas.height-30], [canvas.width-30,canvas.height-30]].forEach(([x,y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fill();
+        });
+
+      } else if (frame.theme === 'cyber') {
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 4;
+        ctx.shadowColor = '#10b981'; ctx.shadowBlur = 10;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        ctx.shadowBlur = 0;
+        // Tech crosshairs
+        ctx.beginPath(); ctx.moveTo(canvas.width/2, 10); ctx.lineTo(canvas.width/2, 30); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(canvas.width/2, canvas.height-30); ctx.lineTo(canvas.width/2, canvas.height-10); ctx.stroke();
+
+      } else if (frame.theme === 'silk') {
+        // elegant thin double border
+        ctx.strokeStyle = 'rgba(63, 46, 38, 0.4)'; ctx.lineWidth = 1;
+        ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+        ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+      }
+      ctx.restore();
+
+      // 5. TYPOGRAPHY & BRANDING
       ctx.fillStyle = frame.text;
       ctx.textAlign = 'center';
       
       const dynamicFont = (frame as any).font || '"Outfit", sans-serif';
+      const drawBarcode = (x: number, y: number, w: number, h: number) => {
+        ctx.save();
+        ctx.fillStyle = frame.text;
+        for(let i=0; i<w; i+= (Math.random()*4+2)) {
+          ctx.fillRect(x + i, y, Math.random()*3+1, h);
+        }
+        ctx.restore();
+      };
 
       if (layout.id === 'vertical') {
-        ctx.font = `600 60px ${dynamicFont}`;
-        const textY = canvas.height - 120;
+        ctx.font = `800 65px ${dynamicFont}`;
+        const textY = canvas.height - 210;
         ctx.fillText('BOOTHSTALGIA', canvas.width / 2, textY);
         
-        ctx.font = `300 30px ${dynamicFont}`;
-        ctx.fillText(`${new Date().toLocaleDateString()} / ${new Date().toLocaleTimeString()} • ${filter.name.toUpperCase()}`, canvas.width / 2, textY + 50);
+        ctx.font = `600 24px monospace`;
+        ctx.fillText(`SEQ. ${Math.floor(Math.random() * 9000) + 1000} / ${new Date().toLocaleDateString()}`, canvas.width / 2, textY + 50);
+        ctx.font = `300 22px ${dynamicFont}`;
+        ctx.fillText(`${filter.name.toUpperCase()} EDITION`, canvas.width / 2, textY + 85);
+        
+        // aesthetic barcode
+        drawBarcode(canvas.width / 2 - 120, textY + 115, 240, 35);
       } else {
-        const cellCenter_X = padding + imgWidth + padding + (imgWidth / 2);
-        const cellCenter_Y = padding + imgHeight + padding + (imgHeight / 2);
+        const textY = canvas.height - 120;
         
-        ctx.font = `600 80px ${dynamicFont}`;
-        ctx.fillText('BOOTH', cellCenter_X, cellCenter_Y - 40);
-        ctx.fillText('STALGIA', cellCenter_X, cellCenter_Y + 50);
+        // split layout for grid typography (left aligned, right aligned)
+        ctx.textAlign = 'left';
+        ctx.font = `800 75px ${dynamicFont}`;
+        ctx.fillText('BOOTHSTALGIA', padding, textY);
         
-        ctx.font = `300 24px ${dynamicFont}`;
-        ctx.fillText(`CAPTURED: ${new Date().toLocaleDateString()} / EST`, cellCenter_X, cellCenter_Y + 120);
-        ctx.fillText(`STYLE: ${filter.name.toUpperCase()}`, cellCenter_X, cellCenter_Y + 160);
-        ctx.fillText(`EDITION: ${frame.name.toUpperCase()}`, cellCenter_X, cellCenter_Y + 200);
+        ctx.font = `600 24px monospace`;
+        ctx.fillText(`DATE: ${new Date().toLocaleDateString()} / TIME: ${new Date().toLocaleTimeString()}`, padding, textY + 50);
+        
+        ctx.textAlign = 'right';
+        ctx.font = `300 30px ${dynamicFont}`;
+        ctx.fillText(`STYLE: ${filter.name.toUpperCase()}`, canvas.width - padding, textY);
+        ctx.fillText(`FRAME: ${frame.name.toUpperCase()}`, canvas.width - padding, textY + 50);
+        
+        // barcode on right edge
+        drawBarcode(canvas.width - padding - 80, textY - 80, 80, 30);
       }
 
       setFinalImage(canvas.toDataURL('image/png'));
@@ -267,8 +374,8 @@ const Finish: React.FC = () => {
     if (photos.length === 0) return null;
     const { GIFEncoder, quantize, applyPalette } = await import('gifenc');
     
-    const width = 600;
-    const height = 450;
+    const width = 800;
+    const height = 600;
     const gif = GIFEncoder();
 
     const frameIndices = [0, 1, 2, 1];
@@ -278,6 +385,8 @@ const Finish: React.FC = () => {
     offscreenCanvas.height = height;
     const oCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true });
     if (!oCtx) throw new Error("Canvas context failed");
+    oCtx.imageSmoothingEnabled = true;
+    oCtx.imageSmoothingQuality = 'high';
 
     const loadedImages: HTMLImageElement[] = await Promise.all(
       photos.map(src => {
@@ -327,8 +436,8 @@ const Finish: React.FC = () => {
       oCtx.restore();
 
       const imageData = oCtx.getImageData(0, 0, width, height);
-      const palette = quantize(imageData.data, 256, { format: 'rgba4444' });
-      const index = applyPalette(imageData.data, palette, 'rgba4444');
+      const palette = quantize(imageData.data, 256, { format: 'rgb565' });
+      const index = applyPalette(imageData.data, palette, 'rgb565');
 
       gif.writeFrame(index, width, height, { palette, delay: 250 });
     }

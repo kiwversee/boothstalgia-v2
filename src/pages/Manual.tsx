@@ -17,22 +17,22 @@ const Manual: React.FC = () => {
     {
       id: 2,
       icon: <Users size={28} color="#fef08a" />,
-      title: "Strike a Pose",
-      desc: "Get ready as the system initiates an automated countdown. It will capture a sequence of 3 photos consecutively. Have fun and express yourself!",
+      title: "Set Timer & Pose",
+      desc: "Choose your preferred interval timer (3s, 5s, 7s) on the prompt and hit 'START SESSION'. Strike a pose as the camera takes 3 consecutive photos!",
       accent: "#fef08a"
     },
     {
       id: 3,
       icon: <RefreshCcw size={28} color="#86efac" />,
-      title: "Review Film",
-      desc: "Double-check your freshly captured shots in the digital darkroom grid. If the vibes aren't quite right, you can always scrap them and restart the roll.",
+      title: "Review & Retake",
+      desc: "Double-check your freshly captured shots. If a specific frame isn't quite right, you can 'RETAKE' it individually, or 'ABORT ROLL' to start over completely.",
       accent: "#86efac"
     },
     {
       id: 4,
       icon: <Palette size={28} color="#93c5fd" />,
-      title: "Apply Aesthetics",
-      desc: "Elevate your photos by selecting a premium glassmorphic frame edition and applying a gorgeous chemical filter to match your desired mood.",
+      title: "Design Your Print",
+      desc: "Assemble your photos! Choose a Canvas Format (Classic Strip or 2x2 Grid), apply a chemical filter, and select a premium thematic paper stock.",
       accent: "#93c5fd"
     },
     {

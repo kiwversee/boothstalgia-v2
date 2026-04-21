@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ChevronLeft, Focus, Disc, Aperture, Camera, Clock, User } from 'lucide-react';
+import { ChevronLeft, Focus, Disc, Camera, Clock, User } from 'lucide-react';
 import CameraViewer from '../components/CameraViewer';
 import './Booth.css';
 
@@ -178,7 +178,6 @@ const Booth: React.FC = () => {
 
             <div className="hud-footer">
               <div className="hud-glass-badge"><Disc size={14} style={{marginRight: '8px'}}/> ISO {iso}</div>
-              <div className="hud-glass-badge border-amber text-amber-glow" style={{fontFamily: 'var(--font-logo)'}}><Aperture size={14} style={{marginRight: '8px'}}/> F/2.8</div>
               <div className="hud-glass-badge">1/{shutterSpeed} SEC</div>
             </div>
           </div>

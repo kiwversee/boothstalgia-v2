@@ -21,9 +21,9 @@ const Credits: React.FC = () => {
           
           <div className="credits-profile">
             <div className="profile-highlight">
-              <Sparkles className="sparkle-icon left" size={16} color="#fca5a5" />
+              {/* <Sparkles className="sparkle-icon left" size={16} color="#fca5a5" /> */}
               <p className="profile-role">ENGINEERED BY</p>
-              <Sparkles className="sparkle-icon right" size={16} color="#86efac" />
+              {/* <Sparkles className="sparkle-icon right" size={16} color="#86efac" /> */}
             </div>
             <h2 className="developer-name-huge">@standarcangkem</h2>
             <p className="profile-desc">because memories aren’t meant to be rushed or locked behind a price.</p>

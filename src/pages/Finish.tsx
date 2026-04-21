@@ -632,8 +632,8 @@ const Finish: React.FC = () => {
 
       {/* QR Code Modal Overlay */}
       {showQrModal && (
-        <div className="qr-modal-wrapper animate-fade-in" onClick={() => setShowQrModal(false)}>
-          <div className="qr-glass-card" onClick={e => e.stopPropagation()}>
+        <div className="qr-modal-wrapper animate-overlay-fade" onClick={() => setShowQrModal(false)}>
+          <div className="qr-glass-card animate-fade-in" onClick={e => e.stopPropagation()}>
             <button className="close-qr-btn" onClick={() => setShowQrModal(false)}>
               <X size={24} />
             </button>

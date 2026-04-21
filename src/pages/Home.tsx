@@ -77,8 +77,8 @@ const Home: React.FC = () => {
 
       {/* Device Recommendation Popup */}
       {showDeviceWarning && (
-        <div className="flex-center animate-fade-in warning-overlay">
-          <div className="glass-panel warning-panel">
+        <div className="animate-overlay-fade warning-overlay">
+          <div className="glass-panel warning-panel animate-fade-in">
             <button className="close-warning-btn" onClick={() => setShowDeviceWarning(false)}>
               <X size={24} />
             </button>

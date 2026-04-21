@@ -105,8 +105,8 @@ const Review: React.FC = () => {
 
       {/* Abort Confirmation Modal */}
       {showAbortModal && (
-        <div className="abort-overlay animate-fade-in flex-center">
-          <div className="abort-panel glass-panel">
+        <div className="abort-overlay animate-overlay-fade">
+          <div className="abort-panel glass-panel animate-fade-in">
             <h3 className="abort-title text-amber-glow">ABORT ROLL?</h3>
             <p className="abort-subtitle">Disrupt the current roll and start over?</p>
             <div className="abort-actions">

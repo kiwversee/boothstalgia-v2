@@ -46,7 +46,7 @@ const Manual: React.FC = () => {
       id: 6,
       icon: <Smartphone size={28} color="#fda4af" />,
       title: "Share Instantly",
-      desc: "Hit the 'SHARE WITH FRIENDS' button to summon a sleek QR Code. Scan it with your phone's camera to seamlessly download the photos straight to your gallery.",
+      desc: "Hit the 'SHARE WITH OTHERS' button to summon a sleek QR Code. Scan it with your phone's camera to seamlessly download the photos straight to your gallery.",
       accent: "#fda4af"
     }
   ];

@@ -621,7 +621,7 @@ const Finish: React.FC = () => {
               <Video size={20} /> EXPORT TO GIF
             </button>
             <button className="btn-3d btn-primary" onClick={() => setShowQrModal(true)} style={{marginTop: '1rem', backgroundImage: 'linear-gradient(135deg, #10b981, #059669)', border: '1px solid rgba(255,255,255,0.4)', color: '#fff', boxShadow: '0 8px 25px rgba(16, 185, 129, 0.4)'}}>
-              <Smartphone size={20} /> SHARE WITH FRIENDS
+              <Smartphone size={20} /> SHARE WITH OTHERS
             </button>
             <button className="btn-3d" onClick={() => navigate('/')} disabled={isGenerating || isGeneratingGif || isUploading} style={{marginTop: '1rem', backgroundImage: 'linear-gradient(135deg, #ef4444, #dc2626)', border: '1px solid rgba(255,255,255,0.4)', color: '#fff', boxShadow: '0 8px 25px rgba(239, 68, 68, 0.4)'}}>
               NEW ROLL

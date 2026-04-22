@@ -10,7 +10,7 @@ const Home: React.FC = () => {
   const [showDeviceWarning, setShowDeviceWarning] = useState(false);
 
   // TOGGLE SYSTEM MAINTENANCE
-  const IS_MAINTENANCE = false;
+  const IS_MAINTENANCE = true;
   // Ganti `false` menjadi `true` jika Anda ingin mengaktifkan mode offline/maintenance
 
   return (
